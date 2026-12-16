@@ -8,7 +8,7 @@ function App() {
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
-    <main className='grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_384px] items-start gap-8 max-w-304 mx-auto p-6'>
+    <main className='grid grid-cols-1 p-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_384px] items-start gap-8 max-w-120 md:max-w-3xl lg:max-w-304 mx-auto lg:py-20'>
       <div className='flex flex-col gap-8'>
         <Header />
         <ProductList />
@@ -18,7 +18,7 @@ function App() {
         <button
           type='button'
           onClick={() => setIsModalOpen(true)}
-          className='bg-red text-white rounded-full py-3 font-semibold cursor-pointer'
+          className='bg-red text-white rounded-full py-3 font-semibold cursor-pointer hover:brightness-90'
         >
           Show Demo Modal
         </button>

@@ -7,30 +7,30 @@ function QuantityStepper({ quantity = 0 }) {
 
   return quantity === 0 ? (
     <button
-      type="button"
+      type='button'
       className={`${baseStyles} justify-center gap-2 bg-white border-rose-400 cursor-pointer hover:border-red hover:text-red`}
     >
-      <img className="size-5" src={cartIcon} alt="" />
+      <img className='size-5' src={cartIcon} alt='' />
       <span>Add to Cart</span>
     </button>
   ) : (
     <div className={`${baseStyles} justify-between px-3 bg-red border-red text-white`}>
       <button
-        type="button"
-        aria-label="Decrease quantity"
-        className="flex size-5 items-center justify-center rounded-full border border-white cursor-pointer"
+        type='button'
+        aria-label='Decrease quantity'
+        className='flex size-5 items-center justify-center rounded-full border border-white cursor-pointer'
       >
-        <img src={decrementIcon} alt="" />
+        <img src={decrementIcon} alt='' />
       </button>
 
       <span>{quantity}</span>
 
       <button
-        type="button"
-        aria-label="Increase quantity"
-        className="flex size-5 items-center justify-center rounded-full border border-white cursor-pointer"
+        type='button'
+        aria-label='Increase quantity'
+        className='flex size-5 items-center justify-center rounded-full border border-white cursor-pointer'
       >
-        <img src={incrementIcon} alt="" />
+        <img src={incrementIcon} alt='' />
       </button>
     </div>
   );

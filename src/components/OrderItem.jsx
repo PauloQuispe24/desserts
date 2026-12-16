@@ -2,7 +2,7 @@ import { formatCurrency } from "../utils/formatCurrency"
 
 function OrderItem({ product, quantity }) {
   return (
-    <article className='flex items-center gap-4 border-b border-rose-100 py-4'>
+    <article className='flex items-center gap-3 sm:gap-4 border-b border-rose-100 py-4'>
       <img
         className='size-12 rounded object-cover'
         src={product.image.thumbnail}

@@ -4,7 +4,7 @@ import { formatCurrency } from '../utils/formatCurrency'
 function ProductCard({ product }) {
   return (
     <article className='w-full'>
-      <div className='relative mb-10'>
+      <div className='relative mb-8'>
         <picture>
           <source
             media='(min-width: 1024px)'
@@ -14,7 +14,7 @@ function ProductCard({ product }) {
             media='(min-width: 768px)' srcSet={product.image.tablet}
           />
           <img
-            className='w-full h-53 rounded-lg object-cover'
+            className='w-full h-53 xl:h-60 rounded-lg object-cover'
             src={product.image.mobile}
             alt={product.name}
           />
