@@ -1,9 +1,5 @@
 import QuantityStepper from './QuantityStepper'
-
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD'
-})
+import { formatCurrency } from '../utils/formatCurrency'
 
 function ProductCard({ product }) {
   return (
@@ -27,7 +23,7 @@ function ProductCard({ product }) {
       </div>
       <span className='block text-sm mb-1 text-rose-500'>{product.category}</span>
       <p className='text-base mb-1 font-semibold text-rose-900'>{product.name}</p>
-      <span className='text-base font-semibold text-red'>{currencyFormatter.format(product.price)}</span>
+      <span className='text-base font-semibold text-red'>{formatCurrency(product.price)}</span>
     </article>
   );
 }
