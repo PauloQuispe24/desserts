@@ -25,5 +25,6 @@
 @layer base {
   body {
     @apply font-red-hat;
+    @apply bg-rose-50;
   }
 }
