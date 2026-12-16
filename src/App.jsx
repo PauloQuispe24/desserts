@@ -1,5 +1,11 @@
+import ProductCard from './components/ProductCard'
+
 function App() {
-  return <h1>Desserts</h1>
+  return (
+    <main className='grid grid-cols-1 justify-items-center px-6'>
+      <ProductCard />
+    </main>
+  );
 }
 
 export default App
