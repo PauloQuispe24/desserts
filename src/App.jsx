@@ -1,9 +1,9 @@
-import ProductCard from './components/ProductCard'
+import ProductList from './components/ProductList'
 
 function App() {
   return (
-    <main className='grid grid-cols-1 justify-items-center px-6'>
-      <ProductCard />
+    <main className='p-6'>
+      <ProductList />
     </main>
   );
 }
