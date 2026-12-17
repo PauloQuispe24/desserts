@@ -3,15 +3,17 @@ import ProductList from '../components/ProductList'
 import CartDrawer from '../components/CartDrawer'
 import ConfirmOrderModal from '../components/ConfirmOrderModal'
 import { useState } from 'react'
+import { useProducts } from '../hooks/useProducts'
 
 function HomePage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const { data: products = [] } = useProducts()
 
   return (
     <main className='grid grid-cols-1 p-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_384px] items-start gap-8 max-w-120 md:max-w-3xl lg:max-w-304 mx-auto lg:py-20'>
       <div className='flex flex-col gap-8'>
         <Header />
-        <ProductList />
+        <ProductList products={products} />
       </div>
       <div className='flex flex-col gap-4'>
         <CartDrawer />
