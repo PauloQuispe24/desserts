@@ -1,7 +1,7 @@
 import ProductCard from './ProductCard'
 import ProductCardSkeleton from './ProductCardSkeleton'
 
-function ProductList({ products, isPending, isError, reFetch }) {
+function ProductList({ products, isPending, isError, refetch }) {
   if (isError && products.length ===0) {
     return (
       <div role='alert' className='rounded-xl bg-white p-8 text-center'>
@@ -9,7 +9,7 @@ function ProductList({ products, isPending, isError, reFetch }) {
         <p className='mb-6 text-sm text-rose-500'>We couldn't load the desserts. Please try again.</p>
         <button 
           className='cursor-pointer rounded-full bg-red px-6 py-3 text-sm font-semibold text-white hover:brightness-90'
-          onClick={() => reFetch()}
+          onClick={() => refetch()}
         >
           Try again
         </button>
