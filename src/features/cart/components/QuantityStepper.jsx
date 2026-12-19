@@ -1,6 +1,6 @@
-import cartIcon from '../assets/icons/icon-add-to-cart.svg'
-import decrementIcon from '../assets/icons/icon-decrement-quantity.svg'
-import incrementIcon from '../assets/icons/icon-increment-quantity.svg'
+import cartIcon from '@/assets/icons/icon-add-to-cart.svg'
+import decrementIcon from '@/assets/icons/icon-decrement-quantity.svg'
+import incrementIcon from '@/assets/icons/icon-increment-quantity.svg'
 
 function QuantityStepper({ quantity = 0 }) {
   const baseStyles = 'absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 flex items-center w-40 h-11 rounded-full border text-sm font-semibold'

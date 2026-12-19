@@ -1,5 +1,5 @@
-import { formatCurrency } from '../utils/formatCurrency'
-import addToCartIcon from '../assets/icons/icon-add-to-cart.svg'
+import { formatCurrency } from '@/utils/formatCurrency'
+import addToCartIcon from '@/assets/icons/icon-add-to-cart.svg'
 
 function ProductDetail({ product }) {
   return (

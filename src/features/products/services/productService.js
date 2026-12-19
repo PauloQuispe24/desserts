@@ -1,5 +1,5 @@
-import api from './api';
-import { delay } from '../utils/delay'
+import api from '@/services/api';
+import { delay } from '@/utils/delay'
 
 export async function getProducts({ search = '', category = '' } = {}) {
   const params = {}

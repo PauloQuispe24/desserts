@@ -1,4 +1,4 @@
-import emptyCart from '../assets/icons/illustration-empty-cart.svg'
+import emptyCart from '@/assets/icons/illustration-empty-cart.svg'
 
 function CartDrawer() { 
   return (

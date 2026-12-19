@@ -1,7 +1,7 @@
-import products from '../data/products.json'
-import confirmedIcon from '../assets/icons/icon-order-confirmed.svg'
+import products from '@/data/products.json'
+import confirmedIcon from '@/assets/icons/icon-order-confirmed.svg'
 import OrderItem from './OrderItem'
-import { formatCurrency } from '../utils/formatCurrency'
+import { formatCurrency } from '@/utils/formatCurrency'
 
 const demoOrder = [
   { product: products[3], quantity: 1 },

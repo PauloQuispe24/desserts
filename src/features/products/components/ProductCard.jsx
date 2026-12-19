@@ -1,5 +1,5 @@
-import QuantityStepper from './QuantityStepper'
-import { formatCurrency } from '../utils/formatCurrency'
+import QuantityStepper from '@/features/cart/components/QuantityStepper'
+import { formatCurrency } from '@/utils/formatCurrency'
 import { Link } from 'react-router'
 
 function ProductCard({ product }) {

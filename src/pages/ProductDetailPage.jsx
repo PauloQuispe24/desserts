@@ -1,8 +1,8 @@
-import ProductDetail from '../components/ProductDetail'
-import ProductDetailSkeleton from '../components/ProductDetailSkeleton'
-import ProductNotFound from '../components/ProductNotFound'
+import ProductDetail from '@/features/products/components/ProductDetail'
+import ProductDetailSkeleton from '@/features/products/components/ProductDetailSkeleton'
+import ProductNotFound from '@/features/products/components/ProductNotFound'
 import { useParams, Link } from 'react-router'
-import { useProduct } from '../hooks/useProduct'
+import { useProduct } from '@/features/products/hooks/useProductsQueries'
 
 function ProductDetailPage() {
   const { id } = useParams()

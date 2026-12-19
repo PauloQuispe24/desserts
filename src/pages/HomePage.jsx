@@ -1,11 +1,11 @@
-import Header from '../components/Header'
-import ProductList from '../components/ProductList'
-import CartDrawer from '../components/CartDrawer'
-import ConfirmOrderModal from '../components/ConfirmOrderModal'
-import ProductFilters from '../components/ProductFilters'
+import Header from '@/components/Header'
+import ProductList from '@/features/products/components/ProductList'
+import CartDrawer from '@/features/cart/components/CartDrawer'
+import ConfirmOrderModal from '@/features/cart/components/ConfirmOrderModal'
+import ProductFilters from '@/features/products/components/ProductFilters'
 import { useState } from 'react'
-import { useProducts } from '../hooks/useProducts'
-import { useDebounce } from '../hooks/useDebounce'
+import { useProducts } from '@/features/products/hooks/useProductsQueries'
+import { useDebounce } from '@/hooks/useDebounce'
 
 function HomePage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
