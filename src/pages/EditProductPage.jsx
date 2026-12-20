@@ -31,7 +31,10 @@ export default function EditProductPage() {
   const { mutateAsync, isPending } = useUpdateProduct()
 
   const handleSubmit = async (values) => {
-    const payload = await buildProductPayload(values, product.image)
+    const payload = {
+      ...(await buildProductPayload(values, product.image)),
+      createdAt: product.createdAt
+    }
     const updatedProduct = await mutateAsync({
       id,
       product: payload

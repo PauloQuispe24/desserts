@@ -2,7 +2,7 @@ import api from '@/services/api'
 import { delay } from '@/utils/delay'
 
 export async function getProducts({ search = '', category = '', page = 1 } = {}) {
-  const params = { _embed: 'category', _page: page, _per_page: 6 }
+  const params = { _embed: 'category', _sort: '-createdAt', _page: page, _per_page: 6 }
 
   if (search.trim()) {
     params['name:contains'] = search.trim()

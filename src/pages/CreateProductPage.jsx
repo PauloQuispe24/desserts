@@ -19,7 +19,10 @@ function CreateProductPage() {
   const handleSubmit = async (values) => {
     const product = await buildProductPayload(values)
 
-    await mutateAsync(product)
+    await mutateAsync({
+      ...product,
+      createdAt: new Date().toISOString()
+    })
 
     navigate('/')
   }
