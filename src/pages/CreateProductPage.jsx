@@ -14,10 +14,7 @@ function CreateProductPage() {
     refetch
   } = useCategories()
 
-  const {
-    mutateAsync,
-    isPending
-  } = useCreateProduct()
+  const { mutateAsync, isPending } = useCreateProduct()
 
   const handleSubmit = async (values) => {
     const product = await buildProductPayload(values)
@@ -29,34 +26,22 @@ function CreateProductPage() {
 
   return (
     <main className='mx-auto max-w-160 px-6 py-8 lg:py-16'>
-      <Link
-        to='/'
-        className='text-sm font-semibold text-rose-500 hover:text-red'
-      >
+      <Link to='/' className='text-sm font-semibold text-rose-500 hover:text-red'>
         ← Back to desserts
       </Link>
 
       <section className='mt-6 rounded-xl bg-white p-6 sm:p-8'>
-        <h1 className='mb-2 text-3xl font-bold'>
-          Create product
-        </h1>
+        <h1 className='mb-2 text-3xl font-bold'>Create product</h1>
 
-        <p className='mb-8 text-rose-500'>
-          Add a new dessert to your catalog.
-        </p>
+        <p className='mb-8 text-rose-500'>Add a new dessert to your catalog.</p>
 
         {isCategoriesPending ? (
           <p>Loading categories...</p>
         ) : isCategoriesError ? (
           <div role='alert'>
-            <p className='mb-3 text-red'>
-              Could not load categories.
-            </p>
+            <p className='mb-3 text-red'>Could not load categories.</p>
 
-            <button
-              onClick={() => refetch()}
-              className='font-semibold text-red'
-            >
+            <button onClick={() => refetch()} className='font-semibold text-red'>
               Try again
             </button>
           </div>

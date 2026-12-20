@@ -24,7 +24,7 @@ export function useUpdateProduct() {
 
   return useMutation({
     mutationFn: ({ id, product }) => updateProduct(id, product),
-    onSuccess: async (_, {id}) => {
+    onSuccess: async (_, { id }) => {
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: ['products']

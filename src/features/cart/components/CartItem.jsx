@@ -9,19 +9,11 @@ function CartItem({ product, quantity }) {
   return (
     <article className='flex items-center justify-between gap-4 border-b border-rose-100 py-4'>
       <div className='min-w-0'>
-        <h3 className='mb-2 text-sm font-semibold text-rose-900'>
-          {product.name}
-        </h3>
+        <h3 className='mb-2 text-sm font-semibold text-rose-900'>{product.name}</h3>
         <div className='flex flex-wrap items-center gap-2 text-sm'>
-          <span className='mr-2 font-semibold text-red'>
-            {quantity}x
-          </span>
-          <span className='text-rose-500'>
-            @ {formatCurrency(product.price)}
-          </span>
-          <span className='font-semibold text-rose-500'>
-            {formatCurrency(subtotal)}
-          </span>
+          <span className='mr-2 font-semibold text-red'>{quantity}x</span>
+          <span className='text-rose-500'>@ {formatCurrency(product.price)}</span>
+          <span className='font-semibold text-rose-500'>{formatCurrency(subtotal)}</span>
         </div>
       </div>
       <button

@@ -26,68 +26,47 @@ export default function EditProductPage() {
     refetch: refetchCategories
   } = useCategories()
 
-  const updateCartProduct = useCartStore(
-    (state) => state.updateProduct
-  )
+  const updateCartProduct = useCartStore((state) => state.updateProduct)
 
   const { mutateAsync, isPending } = useUpdateProduct()
 
   const handleSubmit = async (values) => {
-    const payload = await buildProductPayload(
-      values,
-      product.image
-    )
+    const payload = await buildProductPayload(values, product.image)
     const updatedProduct = await mutateAsync({
       id,
       product: payload
     })
     updateCartProduct({
       ...updatedProduct,
-      category: categories.find(
-        (category) => category.id === updatedProduct.categoryId
-      )
+      category: categories.find((category) => category.id === updatedProduct.categoryId)
     })
     navigate(`/producto/${id}`)
   }
 
-  const isNotFound =
-    isProductError && error.response?.status === 404
+  const isNotFound = isProductError && error.response?.status === 404
 
-  const isLoading =
-    isProductPending || isCategoriesPending
+  const isLoading = isProductPending || isCategoriesPending
 
-  const hasError =
-    isProductError || isCategoriesError
+  const hasError = isProductError || isCategoriesError
 
   return (
     <main className='mx-auto max-w-160 px-6 py-8 lg:py-16'>
-      <Link
-        to='/'
-        className='text-sm font-semibold text-red hover:underline'
-      >
+      <Link to='/' className='text-sm font-semibold text-red hover:underline'>
         ← Back to desserts
       </Link>
 
       <section className='mt-6 rounded-xl bg-white p-6 sm:p-8'>
-        <h1 className='text-3xl font-bold'>
-          Edit product
-        </h1>
+        <h1 className='text-3xl font-bold'>Edit product</h1>
 
-        <p className='mb-6 mt-2 text-rose-500'>
-          Update the information of your dessert.
-        </p>
+        <p className='mt-2 mb-6 text-rose-500'>Update the information of your dessert.</p>
 
         {isNotFound ? (
           <ProductNotFound />
         ) : isLoading ? (
-          <p className='text-rose-500'>
-            Loading product...
-          </p>
+          <p className='text-rose-500'>Loading product...</p>
         ) : hasError ? (
           <div role='alert'>
-            <p className='text-red'>
-              Could not load the product information.
-            </p>
+            <p className='text-red'>Could not load the product information.</p>
 
             <button
               type='button'

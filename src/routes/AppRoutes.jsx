@@ -7,27 +7,13 @@ import EditProductPage from '@/pages/EditProductPage'
 function AppRoutes({ onConfirmOrder }) {
   return (
     <Routes>
-      <Route
-        path='/'
-        element={
-          <HomePage onConfirmOrder={onConfirmOrder} />
-        }
-      />
+      <Route path='/' element={<HomePage onConfirmOrder={onConfirmOrder} />} />
 
-      <Route
-        path='/producto/:id'
-        element={<ProductDetailPage />}
-      />
+      <Route path='/producto/:id' element={<ProductDetailPage />} />
 
-      <Route
-        path='/producto/nuevo'
-        element={<CreateProductPage />}
-      />
+      <Route path='/producto/nuevo' element={<CreateProductPage />} />
 
-      <Route
-        path="/producto/:id/editar"
-        element={<EditProductPage />}
-      />
+      <Route path='/producto/:id/editar' element={<EditProductPage />} />
     </Routes>
   )
 }

@@ -11,13 +11,7 @@ import { useCartStore } from '@/features/cart/stores/useCartStore'
 
 function ProductDetailPage() {
   const { id } = useParams()
-  const {
-  data: product,
-  isPending,
-  isError,
-  error,
-  refetch
-} = useProduct(id)
+  const { data: product, isPending, isError, error, refetch } = useProduct(id)
 
   const isNotFound = isError && error.response?.status === 404
 
@@ -32,9 +26,7 @@ function ProductDetailPage() {
     reset: resetDelete
   } = useDeleteProduct()
 
-  const removeProduct = useCartStore(
-    (state) => state.removeProduct
-  )
+  const removeProduct = useCartStore((state) => state.removeProduct)
 
   const handleOpenDeleteModal = () => {
     resetDelete()
@@ -65,16 +57,9 @@ function ProductDetailPage() {
       {isNotFound && <ProductNotFound />}
 
       {isError && !isNotFound && !product && (
-        <section
-          role='alert'
-          className='rounded-xl bg-white p-8 text-center'
-        >
-          <h2 className='mb-2 text-xl font-bold'>
-            Something went wrong
-          </h2>
-          <p className='mb-4 text-rose-500'>
-            We couldn't load this dessert. Please try again.
-          </p>
+        <section role='alert' className='rounded-xl bg-white p-8 text-center'>
+          <h2 className='mb-2 text-xl font-bold'>Something went wrong</h2>
+          <p className='mb-4 text-rose-500'>We couldn't load this dessert. Please try again.</p>
           <button
             type='button'
             onClick={() => refetch()}
@@ -90,17 +75,17 @@ function ProductDetailPage() {
       )}
 
       {isDeleteError && (
-        <p role="alert" className="text-sm text-red">
+        <p role='alert' className='text-sm text-red'>
           Could not delete the product. Please try again.
         </p>
       )}
 
       <ConfirmModal
         isOpen={isDeleteModalOpen}
-        title="Delete product?"
+        title='Delete product?'
         description={`Are you sure you want to delete "${product?.name}"? This action cannot be undone.`}
-        confirmLabel="Delete product"
-        variant="danger"
+        confirmLabel='Delete product'
+        variant='danger'
         isPending={isDeleting}
         onConfirm={handleDeleteProduct}
         onClose={() => setIsDeleteModalOpen(false)}

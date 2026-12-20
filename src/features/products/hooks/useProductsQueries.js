@@ -1,17 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
 import { getProducts, getProductById } from '@/features/products/services/productService'
 
-export function useProducts({ search = '', category = '', page = 1} = {}) {
-    const filters = {
-      search: search.trim(),
-      category,
-      page
-    }
+export function useProducts({ search = '', category = '', page = 1 } = {}) {
+  const filters = {
+    search: search.trim(),
+    category,
+    page
+  }
 
-    return useQuery({
-      queryKey: ['products', filters],
-      queryFn: () => getProducts(filters)
-    })
+  return useQuery({
+    queryKey: ['products', filters],
+    queryFn: () => getProducts(filters)
+  })
 }
 
 export function useProduct(id) {

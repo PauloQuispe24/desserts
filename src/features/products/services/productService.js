@@ -1,4 +1,4 @@
-import api from '@/services/api';
+import api from '@/services/api'
 import { delay } from '@/utils/delay'
 
 export async function getProducts({ search = '', category = '', page = 1 } = {}) {
@@ -17,12 +17,12 @@ export async function getProducts({ search = '', category = '', page = 1 } = {})
   }
 
   await delay(1200)
-  const { data } = await api.get('/products', {params})
+  const { data } = await api.get('/products', { params })
   return data
 }
 
 export async function getProductById(id) {
-  await delay(1200)  
+  await delay(1200)
   const { data } = await api.get(`/products/${id}`, {
     params: {
       _embed: 'category'

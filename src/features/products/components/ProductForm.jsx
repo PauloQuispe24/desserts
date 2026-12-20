@@ -11,7 +11,7 @@ const emptyValues = {
   name: '',
   categoryId: '',
   price: '',
-  description: '',
+  description: ''
 }
 
 const inputStyles =
@@ -71,7 +71,7 @@ function ProductForm({
       setError('root', {
         type: 'server',
         message: 'Could not save the product. Please try again.'
-    })
+      })
     } finally {
       setIsConfirming(false)
       setPendingValues(null)
@@ -80,11 +80,7 @@ function ProductForm({
 
   return (
     <>
-      <form
-        onSubmit={handleSubmit(handleValidSubmit)}
-        className='flex flex-col gap-5'
-        noValidate
-      >
+      <form onSubmit={handleSubmit(handleValidSubmit)} className='flex flex-col gap-5' noValidate>
         <fieldset disabled={isBusy} className='flex min-w-0 flex-col gap-5'>
           <div className='flex flex-col gap-2'>
             <label htmlFor='name' className='text-sm font-semibold'>
@@ -99,51 +95,30 @@ function ProductForm({
               {...register('name')}
             />
 
-            {errors.name && (
-              <p className='text-sm text-red'>
-                {errors.name.message}
-              </p>
-            )}
+            {errors.name && <p className='text-sm text-red'>{errors.name.message}</p>}
           </div>
 
           <div className='grid gap-5 sm:grid-cols-2'>
             <div className='flex flex-col gap-2'>
-              <label
-                htmlFor='categoryId'
-                className='text-sm font-semibold'
-              >
+              <label htmlFor='categoryId' className='text-sm font-semibold'>
                 Category
               </label>
 
-              <select
-                id='categoryId'
-                className={inputStyles}
-                {...register('categoryId')}
-              >
+              <select id='categoryId' className={inputStyles} {...register('categoryId')}>
                 <option value=''>Select a category</option>
 
                 {categories.map((category) => (
-                  <option
-                    key={category.id}
-                    value={category.id}
-                  >
+                  <option key={category.id} value={category.id}>
                     {category.name}
                   </option>
                 ))}
               </select>
 
-              {errors.categoryId && (
-                <p className='text-sm text-red'>
-                  {errors.categoryId.message}
-                </p>
-              )}
+              {errors.categoryId && <p className='text-sm text-red'>{errors.categoryId.message}</p>}
             </div>
 
             <div className='flex flex-col gap-2'>
-              <label
-                htmlFor='price'
-                className='text-sm font-semibold'
-              >
+              <label htmlFor='price' className='text-sm font-semibold'>
                 Price ($)
               </label>
 
@@ -159,19 +134,12 @@ function ProductForm({
                 })}
               />
 
-              {errors.price && (
-                <p className='text-sm text-red'>
-                  {errors.price.message}
-                </p>
-              )}
+              {errors.price && <p className='text-sm text-red'>{errors.price.message}</p>}
             </div>
           </div>
 
           <div className='flex flex-col gap-2'>
-            <label
-              htmlFor='description'
-              className='text-sm font-semibold'
-            >
+            <label htmlFor='description' className='text-sm font-semibold'>
               Description
             </label>
 
@@ -183,11 +151,7 @@ function ProductForm({
               {...register('description')}
             />
 
-            {errors.description && (
-              <p className='text-sm text-red'>
-                {errors.description.message}
-              </p>
-            )}
+            {errors.description && <p className='text-sm text-red'>{errors.description.message}</p>}
           </div>
 
           <ProductImageField
@@ -206,7 +170,7 @@ function ProductForm({
           />
 
           {errors.root && (
-            <p role="alert" className="text-sm text-red">
+            <p role='alert' className='text-sm text-red'>
               {errors.root.message}
             </p>
           )}
@@ -216,7 +180,7 @@ function ProductForm({
               type='button'
               onClick={onCancel}
               disabled={isBusy}
-              className='flex-1 rounded-full border border-rose-300 px-6 py-3 font-semibold transition-colors hover:border-red hover:text-red disabled:opacity-50 cursor-pointer'
+              className='flex-1 cursor-pointer rounded-full border border-rose-300 px-6 py-3 font-semibold transition-colors hover:border-red hover:text-red disabled:opacity-50'
             >
               Cancel
             </button>
@@ -224,13 +188,9 @@ function ProductForm({
             <button
               type='submit'
               disabled={isBusy}
-              className='flex-1 rounded-full bg-red px-6 py-3 font-semibold text-white transition-colors hover:brightness-90 disabled:opacity-50 cursor-pointer'
+              className='flex-1 cursor-pointer rounded-full bg-red px-6 py-3 font-semibold text-white transition-colors hover:brightness-90 disabled:opacity-50'
             >
-              {isBusy
-                ? 'Saving...'
-                : isEditing
-                  ? 'Save changes'
-                  : 'Create product'}
+              {isBusy ? 'Saving...' : isEditing ? 'Save changes' : 'Create product'}
             </button>
           </div>
         </fieldset>
@@ -238,21 +198,13 @@ function ProductForm({
 
       <ConfirmModal
         isOpen={pendingValues !== null}
-        title={
-          isEditing
-            ? 'Save changes?'
-            : 'Create product?'
-        }
+        title={isEditing ? 'Save changes?' : 'Create product?'}
         description={
           isEditing
             ? 'Are you sure you want to update this product?'
             : 'Are you sure you want to add this product to the catalog?'
         }
-        confirmLabel={
-          isEditing
-            ? 'Save changes'
-            : 'Create product'
-        }
+        confirmLabel={isEditing ? 'Save changes' : 'Create product'}
         isPending={isConfirming || isPending}
         onConfirm={handleConfirm}
         onClose={() => setPendingValues(null)}

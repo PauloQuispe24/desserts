@@ -4,7 +4,7 @@ function ProductDetailSkeleton() {
       className='grid animate-pulse items-center gap-8 md:grid-cols-2 lg:gap-12'
       aria-hidden='true'
     >
-      <div className='aspect-square w-full rounded-xl bg-rose-100 max-w-120 justify-self-center' />
+      <div className='aspect-square w-full max-w-120 justify-self-center rounded-xl bg-rose-100' />
       <div className='flex flex-col gap-4'>
         <div className='h-6 w-24 rounded bg-rose-100' />
         <div className='h-9 w-4/5 rounded bg-rose-100 lg:h-12' />

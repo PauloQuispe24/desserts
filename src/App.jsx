@@ -16,12 +16,7 @@ function App() {
 
   return (
     <>
-      <Toaster
-        position="top-right"
-        richColors
-        closeButton
-        duration={4000}
-      />
+      <Toaster position='top-right' richColors closeButton duration={4000} />
 
       <div className='mx-auto flex max-w-304 justify-end px-6 pt-6'>
         <CartButton onClick={() => setIsCartOpen(true)} />
@@ -35,11 +30,7 @@ function App() {
         onConfirm={handleConfirmOrder}
       />
 
-      {isModalOpen && (
-        <ConfirmOrderModal
-          onClose={() => setIsModalOpen(false)}
-        />
-      )}
+      {isModalOpen && <ConfirmOrderModal onClose={() => setIsModalOpen(false)} />}
     </>
   )
 }

@@ -41,7 +41,7 @@ function HomePage({ onConfirmOrder }) {
   }
 
   return (
-    <main className='grid grid-cols-1 p-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_384px] items-start gap-8 max-w-120 md:max-w-3xl lg:max-w-304 mx-auto lg:pb-20'>
+    <main className='mx-auto grid max-w-120 grid-cols-1 items-start gap-8 p-8 md:max-w-3xl lg:max-w-304 lg:grid-cols-[minmax(0,1fr)_320px] lg:pb-20 xl:grid-cols-[minmax(0,1fr)_384px]'>
       <div className='flex flex-col gap-8'>
         <div className='flex flex-wrap items-center justify-between gap-4'>
           <Header />
@@ -58,23 +58,22 @@ function HomePage({ onConfirmOrder }) {
           categories={categories}
           onSearchChange={handleSearchChange}
           onCategoryChange={handleCategoryChange}
-          isCategoryDisabled={
-            isCategoriesPending || isCategoriesError
-          }
+          isCategoryDisabled={isCategoriesPending || isCategoriesError}
         />
         <ProductList
-          products={products} isPending={isPending} isError={isError} refetch={refetch}
+          products={products}
+          isPending={isPending}
+          isError={isError}
+          refetch={refetch}
         />
         {isCategoriesError && (
-          <div role="alert" className="flex flex-wrap gap-2 text-sm">
-            <p className="text-rose-500">
-              Could not load categories.
-            </p>
+          <div role='alert' className='flex flex-wrap gap-2 text-sm'>
+            <p className='text-rose-500'>Could not load categories.</p>
 
             <button
-              type="button"
+              type='button'
               onClick={() => refetchCategories()}
-              className="font-semibold text-red hover:underline"
+              className='font-semibold text-red hover:underline'
             >
               Try again
             </button>
@@ -87,11 +86,9 @@ function HomePage({ onConfirmOrder }) {
       <div className='flex flex-col gap-4'>
         <CartSummary onConfirm={onConfirmOrder} />
       </div>
-      {isModalOpen && (
-        <ConfirmOrderModal onClose={() => setIsModalOpen(false)} />
-      )}
+      {isModalOpen && <ConfirmOrderModal onClose={() => setIsModalOpen(false)} />}
     </main>
-  );
+  )
 }
 
-export default HomePage;
+export default HomePage

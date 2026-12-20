@@ -3,10 +3,7 @@ export async function compressImage(file) {
 
   try {
     const maxDimension = 600
-    const scale = Math.min(
-      1,
-      maxDimension / Math.max(bitmap.width, bitmap.height)
-    )
+    const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height))
 
     const canvas = document.createElement('canvas')
 
@@ -19,13 +16,7 @@ export async function compressImage(file) {
       throw new Error('Could not process image')
     }
 
-    context.drawImage(
-      bitmap,
-      0,
-      0,
-      canvas.width,
-      canvas.height
-    )
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
 
     for (let quality = 0.9; quality >= 0.1; quality -= 0.1) {
       const dataUrl = canvas.toDataURL('image/webp', quality)

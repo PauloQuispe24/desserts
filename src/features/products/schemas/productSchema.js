@@ -2,11 +2,7 @@ import { z } from 'zod'
 
 const MAX_FILE_SIZE = 1024 * 1024
 
-const ACCEPTED_IMAGE_TYPES = [
-  'image/jpeg',
-  'image/png',
-  'image/webp'
-]
+const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 export const productSchema = z.object({
   name: z
@@ -15,13 +11,9 @@ export const productSchema = z.object({
     .min(3, 'Name must contain at least 3 characters')
     .max(80, 'Name cannot exceed 80 characters'),
 
-  categoryId: z
-    .string()
-    .min(1, 'Please select a category'),
+  categoryId: z.string().min(1, 'Please select a category'),
 
-  price: z
-    .number()
-    .positive('Price must be greater than zero'),
+  price: z.number().positive('Price must be greater than zero'),
 
   description: z
     .string()
@@ -31,10 +23,7 @@ export const productSchema = z.object({
 
   imageFile: z
     .instanceof(File)
-    .refine(
-      (file) => file.size <= MAX_FILE_SIZE,
-      'Image cannot exceed 1 MB'
-    )
+    .refine((file) => file.size <= MAX_FILE_SIZE, 'Image cannot exceed 1 MB')
     .refine(
       (file) => ACCEPTED_IMAGE_TYPES.includes(file.type),
       'Only JPG, PNG and WebP images are allowed'

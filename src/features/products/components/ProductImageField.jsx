@@ -1,12 +1,6 @@
 import { useEffect, useState } from 'react'
 
-function ProductImageField({
-  file,
-  currentImage,
-  onChange,
-  error,
-  disabled = false
-}) {
+function ProductImageField({ file, currentImage, onChange, error, disabled = false }) {
   const [previewUrl, setPreviewUrl] = useState(null)
 
   useEffect(() => {
@@ -31,10 +25,7 @@ function ProductImageField({
 
   return (
     <div className='flex flex-col gap-2'>
-      <label
-        htmlFor='imageFile'
-        className='text-sm font-semibold'
-      >
+      <label htmlFor='imageFile' className='text-sm font-semibold'>
         Product image
       </label>
 
@@ -42,7 +33,7 @@ function ProductImageField({
         <img
           src={imageUrl}
           alt='Product preview'
-          className='h-48 w-full rounded-lg object-contain bg-rose-50'
+          className='h-48 w-full rounded-lg bg-rose-50 object-contain'
         />
       )}
 
@@ -54,15 +45,9 @@ function ProductImageField({
           {imageUrl ? 'Change image' : 'Choose an image'}
         </span>
 
-        <span className='text-xs text-rose-500'>
-          JPG, PNG or WebP · Max. 1 MB
-        </span>
+        <span className='text-xs text-rose-500'>JPG, PNG or WebP · Max. 1 MB</span>
 
-        {file && (
-          <span className='max-w-full break-all text-sm'>
-            {file.name}
-          </span>
-        )}
+        {file && <span className='max-w-full text-sm break-all'>{file.name}</span>}
       </label>
 
       <input
@@ -74,11 +59,7 @@ function ProductImageField({
         onChange={handleFileChange}
       />
 
-      {error && (
-        <p className='text-sm text-red'>
-          {error}
-        </p>
-      )}
+      {error && <p className='text-sm text-red'>{error}</p>}
     </div>
   )
 }

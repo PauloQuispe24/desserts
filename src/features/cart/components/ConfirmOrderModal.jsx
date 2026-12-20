@@ -13,21 +13,19 @@ function ConfirmOrderModal({ onClose }) {
   }
 
   return (
-    <div className='fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 sm:p-6'>
+    <div className='fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-6'>
       <section
         role='dialog'
         aria-modal='true'
         aria-labelledby='order-title'
-        className='w-full sm:max-w-148 max-h-dvh overflow-y-auto bg-white rounded-t-xl sm:rounded-xl p-6 sm:p-10'
+        className='max-h-dvh w-full overflow-y-auto rounded-t-xl bg-white p-6 sm:max-w-148 sm:rounded-xl sm:p-10'
       >
-        <img
-          src={confirmedIcon}
-          alt=''
-          className='size-12 mb-6'
-        />
-        <h2 id='order-title' className='text-[40px] leading-tight font-bold mb-2 text-rose-900'>Order Confirmed</h2>
-        <p className='text-rose-500 mb-8'>We hope you enjoy your food!</p>
-        <div className='bg-rose-50 rounded-lg px-6 mb-8'>
+        <img src={confirmedIcon} alt='' className='mb-6 size-12' />
+        <h2 id='order-title' className='mb-2 text-[40px] leading-tight font-bold text-rose-900'>
+          Order Confirmed
+        </h2>
+        <p className='mb-8 text-rose-500'>We hope you enjoy your food!</p>
+        <div className='mb-8 rounded-lg bg-rose-50 px-6'>
           {items.map(({ product, quantity }) => (
             <OrderItem key={product.id} product={product} quantity={quantity} />
           ))}
@@ -39,7 +37,7 @@ function ConfirmOrderModal({ onClose }) {
         <button
           type='button'
           onClick={handleStartNewOrder}
-          className='w-full rounded-full bg-red text-white font-semibold py-4 cursor-pointer hover:brightness-90'
+          className='w-full cursor-pointer rounded-full bg-red py-4 font-semibold text-white hover:brightness-90'
         >
           Start New Order
         </button>

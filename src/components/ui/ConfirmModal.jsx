@@ -32,9 +32,7 @@ function ConfirmModal({
   }
 
   const confirmStyles =
-    variant === 'danger'
-      ? 'bg-red-600 hover:bg-red-700'
-      : 'bg-red hover:brightness-90'
+    variant === 'danger' ? 'bg-red-600 hover:bg-red-700' : 'bg-red hover:brightness-90'
 
   return (
     <dialog
@@ -44,17 +42,11 @@ function ConfirmModal({
       aria-describedby='confirm-modal-description'
       className='fixed inset-0 m-auto w-[calc(100%-3rem)] max-w-md rounded-xl bg-white p-6 text-rose-900 backdrop:bg-black/50 sm:p-8'
     >
-      <h2
-        id='confirm-modal-title'
-        className='text-2xl font-bold'
-      >
+      <h2 id='confirm-modal-title' className='text-2xl font-bold'>
         {title}
       </h2>
 
-      <p
-        id='confirm-modal-description'
-        className='mt-3 text-rose-500'
-      >
+      <p id='confirm-modal-description' className='mt-3 text-rose-500'>
         {description}
       </p>
 
@@ -63,7 +55,7 @@ function ConfirmModal({
           type='button'
           onClick={onClose}
           disabled={isPending}
-          className='flex-1 rounded-full border border-rose-300 px-5 py-3 text-sm font-semibold hover:border-red disabled:opacity-50 cursor-pointer'
+          className='flex-1 cursor-pointer rounded-full border border-rose-300 px-5 py-3 text-sm font-semibold hover:border-red disabled:opacity-50'
         >
           {cancelLabel}
         </button>
@@ -72,7 +64,7 @@ function ConfirmModal({
           type='button'
           onClick={onConfirm}
           disabled={isPending}
-          className={`flex-1 rounded-full px-5 py-3 text-sm font-semibold text-white disabled:opacity-50 cursor-pointer ${confirmStyles}`}
+          className={`flex-1 cursor-pointer rounded-full px-5 py-3 text-sm font-semibold text-white disabled:opacity-50 ${confirmStyles}`}
         >
           {isPending ? 'Processing...' : confirmLabel}
         </button>
