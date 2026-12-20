@@ -1,18 +1,17 @@
 {
-  "$schema": "./node_modules/json-server/schema.json",
   "products": [
     {
-      "id": "1",
+      "name": "Waffle with Berries",
+      "categoryId": "1",
+      "price": 6.5,
+      "description": "Golden waffles topped with fresh berries and a light dusting of powdered sugar.",
       "image": {
         "thumbnail": "/images/image-waffle-thumbnail.jpg",
         "mobile": "/images/image-waffle-mobile.jpg",
         "tablet": "/images/image-waffle-tablet.jpg",
         "desktop": "/images/image-waffle-desktop.jpg"
       },
-      "name": "Waffle with Berries",
-      "description": "Golden waffles topped with fresh berries and a light dusting of powdered sugar.",
-      "categoryId": "1",
-      "price": 6.5
+      "id": "1"
     },
     {
       "id": "2",
@@ -25,7 +24,7 @@
       "name": "Vanilla Bean Crème Brûlée",
       "description": "Silky vanilla custard with a delicate caramelized sugar crust.",
       "categoryId": "2",
-      "price": 7.0
+      "price": 7
     },
     {
       "id": "3",
@@ -38,7 +37,7 @@
       "name": "Macaron Mix of Five",
       "description": "A colorful assortment of five delicate macarons with smooth, flavorful fillings.",
       "categoryId": "3",
-      "price": 8.0
+      "price": 8
     },
     {
       "id": "4",
@@ -64,7 +63,7 @@
       "name": "Pistachio Baklava",
       "description": "Crispy layers of golden pastry filled with pistachios and sweet syrup.",
       "categoryId": "5",
-      "price": 4.0
+      "price": 4
     },
     {
       "id": "6",
@@ -77,7 +76,7 @@
       "name": "Lemon Meringue Pie",
       "description": "A tangy lemon filling topped with fluffy, golden meringue.",
       "categoryId": "6",
-      "price": 5.0
+      "price": 5
     },
     {
       "id": "7",
@@ -120,14 +119,42 @@
     }
   ],
   "categories": [
-    { "id": "1", "name": "Waffle" },
-    { "id": "2", "name": "Crème Brûlée" },
-    { "id": "3", "name": "Macaron" },
-    { "id": "4", "name": "Tiramisu" },
-    { "id": "5", "name": "Baklava" },
-    { "id": "6", "name": "Pie" },
-    { "id": "7", "name": "Cake" },
-    { "id": "8", "name": "Brownie" },
-    { "id": "9", "name": "Panna Cotta" }
-  ]
+    {
+      "id": "1",
+      "name": "Waffle"
+    },
+    {
+      "id": "2",
+      "name": "Crème Brûlée"
+    },
+    {
+      "id": "3",
+      "name": "Macaron"
+    },
+    {
+      "id": "4",
+      "name": "Tiramisu"
+    },
+    {
+      "id": "5",
+      "name": "Baklava"
+    },
+    {
+      "id": "6",
+      "name": "Pie"
+    },
+    {
+      "id": "7",
+      "name": "Cake"
+    },
+    {
+      "id": "8",
+      "name": "Brownie"
+    },
+    {
+      "id": "9",
+      "name": "Panna Cotta"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

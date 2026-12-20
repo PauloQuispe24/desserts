@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { useProducts } from '@/features/products/hooks/useProductsQueries'
 import { useDebounce } from '@/hooks/useDebounce'
 import { useCategories } from '@/features/categories/hooks/useCategoriesQueries'
+import { Link } from 'react-router'
 
 function HomePage({ onConfirmOrder }) {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -37,7 +38,15 @@ function HomePage({ onConfirmOrder }) {
   return (
     <main className='grid grid-cols-1 p-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_384px] items-start gap-8 max-w-120 md:max-w-3xl lg:max-w-304 mx-auto lg:pb-20'>
       <div className='flex flex-col gap-8'>
-        <Header />
+        <div className='flex flex-wrap items-center justify-between gap-4'>
+          <Header />
+          <Link
+            to='/producto/nuevo'
+            className='rounded-full bg-red px-5 py-3 text-sm font-semibold text-white transition-colors hover:brightness-90'
+          >
+            + Add product
+          </Link>
+        </div>
         <ProductFilters 
           search={search} category={category} categories={categories} onSearchChange={handleSearchChange} onCategoryChange={handleCategoryChange}
         />

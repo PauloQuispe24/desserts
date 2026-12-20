@@ -5,7 +5,7 @@ function OrderItem({ product, quantity }) {
     <article className='flex items-center gap-3 sm:gap-4 border-b border-rose-100 py-4'>
       <img
         className='size-12 rounded object-cover'
-        src={product.image.thumbnail}
+        src={product.image.thumbnail || product.image.desktop}
         alt={product.name}
       />
       <div className='flex-1 min-w-0'>

@@ -24,6 +24,15 @@ export const useCartStore = create(
         }
       }),
 
+      updateProduct: (product) =>
+        set((state) => ({
+          items: state.items.map((item) =>
+            item.product.id === product.id
+              ? { ...item, product }
+              : item
+          )
+        })),
+
       removeProduct: (id) => set((state) => ({
         items: state.items.filter(
           (item) => item.product.id !== id

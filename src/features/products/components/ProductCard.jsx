@@ -14,11 +14,11 @@ function ProductCard({ product }) {
               srcSet={product.image.desktop}
             />
             <source
-              media='(min-width: 768px)' srcSet={product.image.tablet}
+              media='(min-width: 768px)' srcSet={product.image.tablet || product.image.desktop}
             />
             <img
               className='w-full h-53 xl:h-60 rounded-lg object-cover'
-              src={product.image.mobile}
+              src={product.image.mobile || product.image.desktop}
               alt={product.name}
             />
           </picture>
