@@ -1,5 +1,6 @@
 import { formatCurrency } from '@/utils/formatCurrency'
 import QuantityStepper from '@/features/cart/components/QuantityStepper'
+import CategoryBadge from '@/features/categories/components/CategoryBadge'
 
 function ProductDetail({ product }) {
   return (
@@ -14,9 +15,7 @@ function ProductDetail({ product }) {
         />
       </picture>
       <div className='flex flex-col gap-4'>
-        <p className='text-rose-500'>
-          {product.category}
-        </p>
+        <CategoryBadge category={product.category} />
         <h1 className='text-3xl font-bold leading-tight text-rose-900 lg:text-[40px]'>
           {product.name}
         </h1>

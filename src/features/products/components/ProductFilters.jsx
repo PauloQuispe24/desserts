@@ -19,10 +19,13 @@ function ProductFilters({ search, category, categories, onSearchChange, onCatego
             onChange={event => onCategoryChange(event.target.value)}
             className={`${inputStyles} cursor-pointer appearance-none pr-10`}
           >
-            <option value=''>All categories</option>
-            {categories.map(category => (
-              <option key={category} value={category}>
-                {category}
+            <option value="">All categories</option>
+            {categories.map((category) => (
+              <option
+                key={category.id}
+                value={category.id}
+              >
+                {category.name}
               </option>
             ))}
           </select>

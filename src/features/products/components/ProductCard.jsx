@@ -1,4 +1,5 @@
 import QuantityStepper from '@/features/cart/components/QuantityStepper'
+import CategoryBadge from '@/features/categories/components/CategoryBadge'
 import { formatCurrency } from '@/utils/formatCurrency'
 import { Link } from 'react-router'
 
@@ -24,8 +25,8 @@ function ProductCard({ product }) {
         </Link>
         <QuantityStepper product={product} className='absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2' />
       </div>
-      <span className='block text-sm mb-1 text-rose-500'>{product.category}</span>
-      <h2 className='text-base mb-1 font-semibold text-rose-900'>
+      <CategoryBadge category={product.category} />
+      <h2 className='text-base my-1 font-semibold text-rose-900'>
         <Link to={`/producto/${product.id}`} className='hover:text-red hover:underline'>
           {product.name}
         </Link>

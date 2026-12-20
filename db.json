@@ -11,7 +11,7 @@
       },
       "name": "Waffle with Berries",
       "description": "Golden waffles topped with fresh berries and a light dusting of powdered sugar.",
-      "category": "Waffle",
+      "categoryId": "1",
       "price": 6.5
     },
     {
@@ -24,7 +24,7 @@
       },
       "name": "Vanilla Bean Crème Brûlée",
       "description": "Silky vanilla custard with a delicate caramelized sugar crust.",
-      "category": "Crème Brûlée",
+      "categoryId": "2",
       "price": 7.0
     },
     {
@@ -37,7 +37,7 @@
       },
       "name": "Macaron Mix of Five",
       "description": "A colorful assortment of five delicate macarons with smooth, flavorful fillings.",
-      "category": "Macaron",
+      "categoryId": "3",
       "price": 8.0
     },
     {
@@ -50,7 +50,7 @@
       },
       "name": "Classic Tiramisu",
       "description": "A colorful assortment of five delicate macarons with smooth, flavorful fillings.",
-      "category": "Tiramisu",
+      "categoryId": "4",
       "price": 5.5
     },
     {
@@ -63,7 +63,7 @@
       },
       "name": "Pistachio Baklava",
       "description": "Crispy layers of golden pastry filled with pistachios and sweet syrup.",
-      "category": "Baklava",
+      "categoryId": "5",
       "price": 4.0
     },
     {
@@ -76,7 +76,7 @@
       },
       "name": "Lemon Meringue Pie",
       "description": "A tangy lemon filling topped with fluffy, golden meringue.",
-      "category": "Pie",
+      "categoryId": "6",
       "price": 5.0
     },
     {
@@ -89,7 +89,7 @@
       },
       "name": "Red Velvet Cake",
       "description": "Soft red velvet cake layered with smooth cream cheese frosting.",
-      "category": "Cake",
+      "categoryId": "7",
       "price": 4.5
     },
     {
@@ -102,7 +102,7 @@
       },
       "name": "Salted Caramel Brownie",
       "description": "A rich chocolate brownie topped with salted caramel.",
-      "category": "Brownie",
+      "categoryId": "8",
       "price": 4.5
     },
     {
@@ -115,8 +115,19 @@
       },
       "name": "Vanilla Panna Cotta",
       "description": "A smooth and creamy vanilla dessert with a delicate sweetness.",
-      "category": "Panna Cotta",
+      "categoryId": "9",
       "price": 6.5
     }
+  ],
+  "categories": [
+    { "id": "1", "name": "Waffle" },
+    { "id": "2", "name": "Crème Brûlée" },
+    { "id": "3", "name": "Macaron" },
+    { "id": "4", "name": "Tiramisu" },
+    { "id": "5", "name": "Baklava" },
+    { "id": "6", "name": "Pie" },
+    { "id": "7", "name": "Cake" },
+    { "id": "8", "name": "Brownie" },
+    { "id": "9", "name": "Panna Cotta" }
   ]
 }

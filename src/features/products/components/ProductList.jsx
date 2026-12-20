@@ -29,7 +29,7 @@ function ProductList({ products, isPending, isError, refetch }) {
   return (
     <section className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-8'>
       {isPending
-        ? Array.from({ length: 9 }, (_, index) => (
+        ? Array.from({ length: 6 }, (_, index) => (
           <ProductCardSkeleton key={index} />
           ))
         : products.map(product => (
