@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { createProduct, updateProduct, deleteProduct } from '../services/productService'
+import { toast } from 'sonner'
 
 export function useCreateProduct() {
   const queryClient = useQueryClient()
@@ -10,6 +11,10 @@ export function useCreateProduct() {
       await queryClient.invalidateQueries({
         queryKey: ['products']
       })
+      toast.success('Product created successfully')
+    },
+    onError: () => {
+      toast.error('Could not create the product')
     }
   })
 }
@@ -28,6 +33,10 @@ export function useUpdateProduct() {
           queryKey: ['product', id]
         })
       ])
+      toast.success('Product updated successfully')
+    },
+    onError: () => {
+      toast.error('Could not update the product')
     }
   })
 }
@@ -48,6 +57,10 @@ export function useDeleteProduct() {
           refetchType: 'none'
         })
       ])
+      toast.success('Prduct deleted successfully')
+    },
+    onError: () => {
+      toast.error('Could not delete the product')
     }
   })
 }

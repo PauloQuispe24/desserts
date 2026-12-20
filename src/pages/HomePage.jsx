@@ -22,7 +22,12 @@ function HomePage({ onConfirmOrder }) {
     isError,
     refetch
   } = useProducts({ search: debouncedSearch, category, page })
-  const { data: categories = [] } = useCategories()
+  const {
+    data: categories = [],
+    isPending: isCategoriesPending,
+    isError: isCategoriesError,
+    refetch: refetchCategories
+  } = useCategories()
   const products = productsResponse?.data ?? []
   const totalPages = productsResponse?.pages ?? 0
 
@@ -47,12 +52,34 @@ function HomePage({ onConfirmOrder }) {
             + Add product
           </Link>
         </div>
-        <ProductFilters 
-          search={search} category={category} categories={categories} onSearchChange={handleSearchChange} onCategoryChange={handleCategoryChange}
+        <ProductFilters
+          search={search}
+          category={category}
+          categories={categories}
+          onSearchChange={handleSearchChange}
+          onCategoryChange={handleCategoryChange}
+          isCategoryDisabled={
+            isCategoriesPending || isCategoriesError
+          }
         />
         <ProductList
           products={products} isPending={isPending} isError={isError} refetch={refetch}
         />
+        {isCategoriesError && (
+          <div role="alert" className="flex flex-wrap gap-2 text-sm">
+            <p className="text-rose-500">
+              Could not load categories.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => refetchCategories()}
+              className="font-semibold text-red hover:underline"
+            >
+              Try again
+            </button>
+          </div>
+        )}
         {!isPending && !isError && (
           <ProductPagination page={page} totalPages={totalPages} onPageChange={setPage} />
         )}

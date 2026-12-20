@@ -1,4 +1,4 @@
-function ProductFilters({ search, category, categories, onSearchChange, onCategoryChange }) {
+function ProductFilters({ search, category, categories, onSearchChange, onCategoryChange, isCategoryDisabled }) {
   const inputStyles = 'h-12 w-full rounded-lg border border-rose-300 bg-white px-4 text-sm text-rose-900 outline-none transition-colors hover:border-red focus:border-red'
 
   return (
@@ -16,6 +16,7 @@ function ProductFilters({ search, category, categories, onSearchChange, onCatego
           <select
             aria-label='Filter by category'
             value={category}
+            disabled={isCategoryDisabled}
             onChange={event => onCategoryChange(event.target.value)}
             className={`${inputStyles} cursor-pointer appearance-none pr-10`}
           >

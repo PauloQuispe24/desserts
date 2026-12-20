@@ -4,6 +4,8 @@ import { productSchema } from '../schemas/productSchema'
 import ProductImageField from './ProductImageField'
 import { useState } from 'react'
 import ConfirmModal from '@/components/ui/ConfirmModal'
+import { toast } from 'sonner'
+import { isAxiosError } from 'axios'
 
 const emptyValues = {
   name: '',
@@ -59,16 +61,17 @@ function ProductForm({
 
   const handleConfirm = async () => {
     if (!pendingValues || isConfirming) return
-
     setIsConfirming(true)
-
     try {
       await onSubmit(pendingValues)
-    } catch {
+    } catch (error) {
+      if (!isAxiosError(error)) {
+        toast.error('Could not prepare or save the product')
+      }
       setError('root', {
         type: 'server',
         message: 'Could not save the product. Please try again.'
-      })
+    })
     } finally {
       setIsConfirming(false)
       setPendingValues(null)

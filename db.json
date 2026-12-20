@@ -14,17 +14,17 @@
       "id": "1"
     },
     {
-      "id": "2",
+      "name": "Vanilla Bean Crème Brûlée",
+      "categoryId": "2",
+      "price": 7,
+      "description": "Silky vanilla custard with a delicate caramelized sugar crust.",
       "image": {
         "thumbnail": "/images/image-creme-brulee-thumbnail.jpg",
         "mobile": "/images/image-creme-brulee-mobile.jpg",
         "tablet": "/images/image-creme-brulee-tablet.jpg",
         "desktop": "/images/image-creme-brulee-desktop.jpg"
       },
-      "name": "Vanilla Bean Crème Brûlée",
-      "description": "Silky vanilla custard with a delicate caramelized sugar crust.",
-      "categoryId": "2",
-      "price": 7
+      "id": "2"
     },
     {
       "id": "3",
