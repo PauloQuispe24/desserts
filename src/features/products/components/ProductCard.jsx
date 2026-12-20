@@ -22,7 +22,7 @@ function ProductCard({ product }) {
             />
           </picture>
         </Link>
-        <QuantityStepper />
+        <QuantityStepper product={product} className='absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2' />
       </div>
       <span className='block text-sm mb-1 text-rose-500'>{product.category}</span>
       <h2 className='text-base mb-1 font-semibold text-rose-900'>
