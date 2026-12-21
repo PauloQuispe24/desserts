@@ -3,15 +3,26 @@ import AppRoutes from '@/routes/AppRoutes'
 import CartButton from '@/features/cart/components/CartButton'
 import CartDrawer from '@/features/cart/components/CartDrawer'
 import ConfirmOrderModal from '@/features/cart/components/ConfirmOrderModal'
+import { useCartStore, selectTotalPrice } from '@/features/cart/stores/useCartStore'
 import { Toaster } from 'sonner'
 
 function App() {
   const [isCartOpen, setIsCartOpen] = useState(false)
-  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const items = useCartStore((state) => state.items)
+  const totalPrice = useCartStore(selectTotalPrice)
+  const clearCart = useCartStore((state) => state.clearCart)
+
+  const [confirmedOrder, setConfirmedOrder] = useState(null)
 
   const handleConfirmOrder = () => {
+    setConfirmedOrder({
+      items,
+      totalPrice
+    })
+
+    clearCart()
     setIsCartOpen(false)
-    setIsModalOpen(true)
   }
 
   return (
@@ -30,7 +41,13 @@ function App() {
         onConfirm={handleConfirmOrder}
       />
 
-      {isModalOpen && <ConfirmOrderModal onClose={() => setIsModalOpen(false)} />}
+      {confirmedOrder && (
+        <ConfirmOrderModal
+          items={confirmedOrder.items}
+          totalPrice={confirmedOrder.totalPrice}
+          onClose={() => setConfirmedOrder(null)}
+        />
+      )}
     </>
   )
 }

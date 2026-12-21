@@ -1,17 +1,8 @@
 import confirmedIcon from '@/assets/icons/icon-order-confirmed.svg'
 import OrderItem from './OrderItem'
 import { formatCurrency } from '@/utils/formatCurrency'
-import { useCartStore, selectTotalPrice } from '../stores/useCartStore'
 
-function ConfirmOrderModal({ onClose }) {
-  const items = useCartStore((state) => state.items)
-  const totalPrice = useCartStore(selectTotalPrice)
-  const clearCart = useCartStore((state) => state.clearCart)
-  const handleStartNewOrder = () => {
-    clearCart()
-    onClose()
-  }
-
+function ConfirmOrderModal({ items, totalPrice, onClose }) {
   return (
     <div className='fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-6'>
       <section
@@ -36,7 +27,7 @@ function ConfirmOrderModal({ onClose }) {
         </div>
         <button
           type='button'
-          onClick={handleStartNewOrder}
+          onClick={onClose}
           className='w-full cursor-pointer rounded-full bg-red py-4 font-semibold text-white hover:brightness-90'
         >
           Start New Order

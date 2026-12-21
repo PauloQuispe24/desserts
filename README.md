@@ -77,15 +77,15 @@ No es necesario ejecutar `pnpm dev` para utilizar la versión desplegada.
 
 ## Scripts disponibles
 
-| Comando | Descripción |
-|---|---|
-| `pnpm dev` | Inicia el servidor de desarrollo. |
-| `pnpm api` | Inicia la API local. |
-| `pnpm build` | Genera la versión de producción. |
-| `pnpm preview` | Permite visualizar la versión de producción localmente. |
-| `pnpm lint` | Revisa el código con ESLint. |
-| `pnpm format` | Aplica el formato de Prettier. |
-| `pnpm format:check` | Comprueba el formato del código. |
+| Comando             | Descripción                                             |
+| ------------------- | ------------------------------------------------------- |
+| `pnpm dev`          | Inicia el servidor de desarrollo.                       |
+| `pnpm api`          | Inicia la API local.                                    |
+| `pnpm build`        | Genera la versión de producción.                        |
+| `pnpm preview`      | Permite visualizar la versión de producción localmente. |
+| `pnpm lint`         | Revisa el código con ESLint.                            |
+| `pnpm format`       | Aplica el formato de Prettier.                          |
+| `pnpm format:check` | Comprueba el formato del código.                        |
 
 ## Arquitectura
 
@@ -140,27 +140,27 @@ La API utiliza json-server y almacena los datos en el archivo `db.json`, ubicado
 
 ### Endpoints
 
-| Método | Endpoint | Descripción |
-|---|---|---|
-| GET | `/products` | Obtener productos. |
-| GET | `/products/:id` | Obtener un producto. |
-| POST | `/products` | Crear un producto. |
-| PUT | `/products/:id` | Actualizar un producto. |
-| DELETE | `/products/:id` | Eliminar un producto. |
-| GET | `/categories` | Obtener categorías. |
+| Método | Endpoint        | Descripción             |
+| ------ | --------------- | ----------------------- |
+| GET    | `/products`     | Obtener productos.      |
+| GET    | `/products/:id` | Obtener un producto.    |
+| POST   | `/products`     | Crear un producto.      |
+| PUT    | `/products/:id` | Actualizar un producto. |
+| DELETE | `/products/:id` | Eliminar un producto.   |
+| GET    | `/categories`   | Obtener categorías.     |
 
 ### Consultas
 
 El listado utiliza parámetros de json-server para realizar las siguientes operaciones desde la API:
 
-| Parámetro | Función |
-|---|---|
-| `name:contains` | Búsqueda por nombre. |
-| `_where` | Filtrado por categoría. |
-| `_page` | Página solicitada. |
-| `_per_page` | Cantidad de productos por página (6). |
-| `_embed` | Relación entre productos y categorías. |
-| `_sort` | Ordenamiento por fecha de creación descendente. |
+| Parámetro       | Función                                         |
+| --------------- | ----------------------------------------------- |
+| `name:contains` | Búsqueda por nombre.                            |
+| `_where`        | Filtrado por categoría.                         |
+| `_page`         | Página solicitada.                              |
+| `_per_page`     | Cantidad de productos por página (6).           |
+| `_embed`        | Relación entre productos y categorías.          |
+| `_sort`         | Ordenamiento por fecha de creación descendente. |
 
 También se utiliza un retraso artificial de 1.2 segundos en las consultas de productos para visualizar los estados de carga.
 
